@@ -11,7 +11,8 @@ services:
       - "8843:8843"  # Portal HTTPS
       - "27001:27001/udp"  # App Discovery
       - "29810:29810/udp"  # Discovery
-      - "29811-29814:29811-29814"  # Various Omada services
+      - "19810:19810/udp"  # Discovery (newer firmware)
+      - "29811-29817:29811-29817"  # Device mgmt, adoption, upgrade, monitoring (29817 = v6 client reporting)
      networks:
        - shared-net
      ulimits:
