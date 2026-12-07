@@ -231,6 +231,22 @@ services:
       - swag_port=8123
       - swag_url=ha.*
 
+
+  ntp:
+    container_name: ntp
+    image: cturra/ntp:latest
+    restart: unless-stopped
+    ports:
+      - ${HOST_LAN_IP}:123:123/udp
+    networks:
+      - shared-net
+    environment:
+      - TZ=${TZ:-America/Chicago}
+      # comma-delimited, no spaces (cturra/ntp requirement)
+      - NTP_SERVERS=time.cloudflare.com,pool.ntp.org
+    labels:
+      - "com.salmeister.description=LAN NTP server for cameras and IoT devices"
+
 networks:
   shared-net:
     external: true
